@@ -1,0 +1,4 @@
+# Local secrets for `wrangler dev`. Copy to `.dev.vars` (gitignored).
+# Non-secret values live in `vars` inside wrangler.jsonc.
+JWT_SECRET=change-me-to-a-long-random-secret
+PEPPER=change-me-to-a-long-random-secret

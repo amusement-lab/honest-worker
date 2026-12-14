@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "honest",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-11",
+  // Non-secret configuration. `PORT` and `DATABASE_URL` are unused by the
+  // Worker but satisfy `getEnv()`'s required-value checks.
+  "vars": {
+    "NODE_ENV": "production",
+    "PORT": "3000",
+    "DATABASE_URL": "d1",
+    "JWT_EXPIRES_IN": "7d",
+    "PBKDF2_ITERATIONS": "600000"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "honest",
+      // Replace with the id printed by `wrangler d1 create honest`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Drizzle stores one SQL file per migration folder. These globs let
+      // `wrangler d1 migrations apply` discover and track them (idempotently)
+      // in D1's `d1_migrations` table.
+      "migrations_dir": "drizzle",
+      "migrations_pattern": "drizzle/*/migration.sql"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
